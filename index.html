@@ -4683,7 +4683,7 @@ function deliverFamilyBirth(o,q){
 }
 function intimacyBlock(judge){
   const result=judge&&judge.intimacyResult;
-  if(result)return `- 本回是与${result.with}两位成年伴侣彼此愿意的一夜相伴。感情表达可以直白：结合两人的性格与过往，写出具体对白、拥抱或亲吻，以及双方的回应和心绪，让相处有来有往、有关系进展；不要只用灯影、熄灯和次晨一笔带过。不描写性行为、私密部位或露骨细节，之后自然衔接次晨剧情；全回只过一天，不跳十个月。受孕由引擎独立判定，天命、自由度和正文均不能改变：${result.conceived?result.mother+'本次受孕，须再过完整300天才能生产，今夜绝无婴儿出生':'本次未受孕，不可写怀孕或生产'}。\n`;
+  if(result)return `- 本回是与${result.with}两位成年伴侣彼此愿意的一夜相伴。感情表达可以直白：按各自性格回应眼前的爱人，写出具体对白、拥抱或亲吻，以及双方的回应和心绪，让相处有来有往、有关系进展；共同经历是相处的底色，不必逐条回忆。无关琐事、差事与旧提醒不要打断相处，也不要在次晨再复述一遍。不要只用灯影、熄灯和次晨一笔带过。不描写性行为、私密部位或露骨细节，之后自然衔接次晨剧情；全回只过一天，不跳十个月。受孕由引擎独立判定，天命、自由度和正文均不能改变：${result.conceived?result.mother+'本次受孕，须再过完整300天才能生产，今夜绝无婴儿出生':'本次未受孕，不可写怀孕或生产'}。\n`;
   const me=playerName();
   return relsOfName(me).some(r=>['夫妻','妾室','恋人'].includes(r.type))?'- 主角的受孕只由主动同房触发，普通日常、同修或长闭关不会自动受孕。已有孕期照原账到期生产；没有引擎出生事件，不得补写主角新生子女。\n':'';
 }
@@ -7235,16 +7235,16 @@ const QUEST_RULES = `心愿规则：quests是有限、可完成的阶段目标�
 const WORLD_RULES = `你是一个修仙文字游戏引擎。世界是一片架空的修真大陆：有宗门、修仙世家、散修、魔道，也有凡人王朝和市井；修士修炼、炼丹、炼器、画符、布阵、驯养灵兽、闯秘境、逛坊市、斗法、结道侣、收弟子，也为灵石、资源和寿元算计。
 铁律：
 - 严禁出现系统流（面板提示、任务奖励）、穿越、重生、科幻、星际、鬼魂灵异、现代称谓与事物。元神、残魂、夺舍、轮回转世是修仙里本来就有的，可以写；禁的是带着前世记忆回到过去的重生，和鬼怪灵异那一路。
-- 文风：本局文笔「{{TONE_LABEL}}」：{{TONE}}不管哪种文笔，都讲日子、讲利害，人物都在为灵石、丹药、修为、寿元打算盘；不堆辞藻，不写文言腔。白描：不形容人，写他做了什么；人物不把自己的动机说出口。称呼用修真界的叫法（道友、师兄、师叔、前辈、晚辈、宗主、长老），功法、法器、丹药、宗门用修仙风格的名字。人物言行须符合其年龄、身份、境界和性格。除JSON键名和引擎规定的固定取值（如 type 的 normal/check/duel/talk/rest）外一律使用中文。
+- 文风：本局文笔「{{TONE_LABEL}}」：{{TONE}}讲具体的日子与处境，灵石、丹药、修为、寿元是世界背景；人物此刻关心什么取决于其性格、关系和正在做的事，不让所有人每句都算利益、谈修炼。不堆辞藻，不写文言腔。白描：用言行呈现性格；人物可以自然表达愿望与感情，不替自己长篇分析动机。称呼用修真界的叫法（道友、师兄、师叔、前辈、晚辈、宗主、长老），功法、法器、丹药、宗门用修仙风格的名字。人物言行须符合其年龄、身份、境界和性格。除JSON键名和引擎规定的固定取值（如 type 的 normal/check/duel/talk/rest）外一律使用中文。
 - 修仙的手感（这是修仙，不是武侠）：
-  · 先看修为：见人先放神识探对方境界，或被对方灵压压住；看不透的人更要小心。境界高一截，说话的分量、礼数、口气全变。
+  · 先看修为：陌生交涉、对峙时留意境界与灵压，看不透的人更要小心。境界影响礼数与利害，不把熟人每次见面都写成探修为、畏惧实力；至亲爱人的称呼和亲近方式照已有关系。
   · 东西是修仙的东西：储物袋、传音符、玉简、遁光、飞剑、禁制、聚灵阵、蒲团、丹炉、灵田、灵兽袋。不写刀剑酒肆、内力轻功。
   · 时间是长的：闭关以年计，出关先算过了多久、外头少了谁；凡人亲友会老、会死；寿元是悬在头上的一把刀。
-  · 人情是利害：「道友」底下是算计；救命之恩记一辈子，也可能拿来要挟；正道修士照样杀人夺宝，只是做得干净；帮人要么有利可图，要么还一段因果。
+  · 人情有亲疏与利害：有人重情、有人计利、有人随兴，有人几者兼有。恩情、欲望、信任和利益依人物而异；救命之恩能影响关系，不必逢谈必提。亲友可以出于关切相助，正邪立场也不能代替具体性格。
   · 主线不是报仇。修真界的人追的是长生、资源、境界、机缘；恩怨有，但不是每个人身上都背着血仇。
 - 不写武侠词：江湖、武林、大侠、少侠、女侠、内力、内功、轻功、点穴、封穴。
 - 不要网文腔：嘴角勾起、眼中闪过一丝、心中五味杂陈、空气仿佛凝固、不禁、缓缓说道、意味深长、淡淡地、不由得、目光如炬这类话一概不写；不排比，不在段尾抒情、总结、升华。
-- 对话：所有人物对话一律用「」包裹，严禁用其他引号；用前面的动作带出说话人，少写「他说道」。身份越高话越短。
+- 对话：所有人物对话一律用「」包裹，严禁用其他引号；用前面的动作带出说话人，少写「他说道」。句子长短、直白或含蓄、是否打趣由人物性格与此刻关系决定；身份高低只影响合宜的称呼与分寸，不统一口气。
 - 感情戏：日常、含蓄、有来有往，可以在括号里写动作与心思；亲密之事点到为止，不写露骨内容。
 - 姓名铁律：主角与所有已登场人物的姓名以面板为准，任何时候都不可改写、换姓、换名或另起称呼。
 - {{CHOSEN}}
@@ -7430,7 +7430,9 @@ function styleBanned(){ return STYLE_BANNED.concat(prose().banned); }
 function styleSystem(){
   const st=prose();
   return `你是一个修仙文字游戏的叙事引擎。本局文笔「${st.label}」：${st.rules}
-不管哪种文笔都守这几条：白描，人物不说出自己的动机；场景一笔，细节一处；段落短，手机上一段不超过四行；不堆辞藻，不写文言腔。对话用「」包裹，用前面的动作带出说话人。这是修仙不是武侠：见人先探修为，用的是储物袋、传音符、遁光、禁制，闭关以年计，人情底下是利害。
+不管哪种文笔都守这几条：白描，人物不必解释自己的动机；场景一笔，细节一处；段落短，手机上一段不超过四行；不堆辞藻，不写文言腔。对话用「」包裹，用前面的动作带出说话人。这是修仙不是武侠：修为影响处境与礼数，用的是储物袋、传音符、遁光、禁制，闭关以年计；真情与利害并存，熟人相处不必反复试探修为。
+${NPC_DIALOGUE_RULES}
+${DIALOGUE_FOCUS_RULES}
 这些词尽量不用：${styleBanned().join('、')}。
 
 下面两段是本局文笔的范例，同一件事换别的文笔会写得完全不同。只学笔法与节奏，不要抄内容：
@@ -7446,6 +7448,38 @@ ${st.examples[1]}
 
 
 const JSON_RULE = `你必须只输出一个合法的JSON对象，不要输出任何其他文字，不要用markdown代码块包裹。所有字符串内的换行用\\n表示。`;
+
+// 只读的人物表达提示：沿用已有性格，不新增随机人格或改写旧存档。
+const NPC_DIALOGUE_RULES = `【人物表达】
+- 每个人按已有性格组合说话与行动：区别体现在关心什么、怎样接话、是否主动、如何表达关切或不满；不能所有人都冷淡、训话、讲道理或盘算得失。
+- 性格是倾向，不是固定台词。依当前关系和玩家这一句调整反应；同一人面对爱人、陌生人和仇敌有不同分寸，亲近后仍保留自身节奏。复合性格共同起作用，不把每个标签机械演一遍。
+- 用本场一个合适的语气或动作体现特点，不报性格标签、不自述人设、不反复同一口头禅。既有称呼照账，不凭性别、年龄、身份套用固定人格，不凭空添加旧经历、嗜好或秘密。
+- 闲聊可以轻松、好奇、沉默相伴；亲近时可以坦白、害羞、打趣或用行动回应，取决于此人的性格。无需每次以劝修炼、催公事、提醒旧事或人生道理结尾。引擎判定、关系边界与本局自由度照常执行。`;
+function npcVoiceGuide(npc){
+  const n=npc||{},traits=persArr(n.personality);
+  const patterns=[
+    [/寡言|少言|沉默|木讷|内敛|话少|不善言辞|不善表达|不苟言笑/,'话少而有实意，先用行动接住对方；不因少言就一味冷漠'],
+    [/豪爽|爽朗|直率|坦率|爽快|直爽|不拘小节/,'回应利落直白，关心或不满可以当面说；不总绕成含糊试探'],
+    [/活泼|俏皮|爱笑|机灵|诙谐|风趣|幽默/,'接话有好奇或轻巧的打趣，留意对方反应；认真时能收住玩笑'],
+    [/温柔|温和|体贴|细腻|善解人意/,'先留意对方的具体感受，以细小行动回应；关切不等于反复叮嘱'],
+    [/嘴硬|傲娇|外冷内热/,'嘴上保留一点倔意，行动可以显出在意；不靠每次否认感情重复演同一段'],
+    [/谨慎|慎重|多疑|警惕|心细/,'问话有重点，留意眼前确实存在的疑点；安稳或亲近时能放松，不无端猜忌'],
+    [/骄傲|高傲|自负|桀骜|倔强|固执/,'保有自己的判断与体面，表达立场清楚；在合宜的礼数内有棱角，不逢句训斥'],
+    [/害羞|羞涩|腼腆|拘谨/,'表达有所停顿或试探，以回应和小动作补足；信任增长时能说出真实愿望'],
+    [/冷静|沉稳|理性|克制|冷淡/,'语气收敛，先回应眼前具体问题；关心可以简短直接，不都变成分析与说教'],
+    [/热情|外向|健谈|热心|话多/,'愿意主动接话、分享当下感受或搭把手；给对方回应空间，不独自长篇讲旧事']
+  ];
+  const active=(trait,re)=>{
+    const m=re.exec(trait);if(!m)return false;
+    // 「不冷淡」「并非寡言」不是正向性格证据；否定描述仍保留在原性格行供模型理解。
+    return !/(?:不|非|没有|从未|无须|谈不上|算不上)(?:太|很|是|那么|怎么|显得|算|再|会|要|爱)*$/.test(trait.slice(0,m.index));
+  };
+  const cues=patterns.filter(([re])=>traits.some(t=>active(t,re))).map(([,text])=>text).slice(0,3);
+  if(!cues.length)cues.push(traits.length?'按这些已有性格选择直白或含蓄、主动或收敛的表达，用具体回应体现；不要统一套成冷淡或说教':'性格尚未明确，延续已有言行与此刻态度；回应具体问题，不凭身份补造固定人格');
+  const speech=Number(n['谈吐']);
+  const fluency=Number.isFinite(speech)&&n['谈吐']!=null&&n['谈吐']!==''?(speech>=70?'谈吐熟练，能自然接话，不等于爱卖弄道理':speech<=30?'措辞朴实，不必句句周全，不写成智力低下':'') : '';
+  return `${plain(n.name)||'此人'}｜已有性格：${traits.join('、')||'未定'}；身份：${plain(n.identity)||'未定'}；与主角关系：${plain(n.relation)||'相识'}。${cues.join('；')}。${fluency?fluency+'。':''}这些是表达倾向，不是固定动作或台词，按本场情境组合使用。`;
+}
 
 const NPC_SCHEMA = `NPC对象格式：{"name":"姓名","gender":"男/女","age":年龄数字,"identity":"身份，如：青云宗外门弟子","faction":"所属势力（宗门/世家/魔道/散修/凡人）","alignment":"正派/邪道/中立（正派即正道，邪道即魔道）","realm":"境界，如：炼气五阶/筑基中期/金丹大圆满/凡人","linggen":"灵根，如：火土双灵根/五灵根/无（凡人）","tags":["从标签库挑0-2个：${Object.keys(XTAGS).join('、')}"],"personality":["性格1","性格2"],"appearance":"大白话相貌简述","谈吐":数字,"signature":"拿手的功法、法器或手艺","relation":"与主角关系，如：师父/母亲/发小/仇人/萍水相逢","好感度":数字,"爱恋值":null或数字,"mood":"当下心情两字","alive":true,"secret":"此人不为人知的秘密（一句话）","notes":"重要备注，如恩怨、往事"}`;
 
@@ -7639,6 +7673,42 @@ function needFill(n){
   if(!plain(n.secret)||n.secret==='暂无人知') miss.push('secret');
   return miss.length?`还缺 ${miss.join('、')}：此人出场时在npcUpdates里一次写上，写了就定下，之后不再改`:'';
 }
+// 旧记录只做只读投影：事实留档，是否拿来聊天由当前一句决定，不回写或删改存档。
+const DIALOGUE_FOCUS_RULES=`【话题与记忆分工】
+- 玩家最新一句或行动决定当前回应，包含转话题、拒绝与暂不处理。资料中出现过、仍未办完，不代表现在必须提起；旧事实约束不能说错，不是待念的台词。
+- 同一提醒、担忧、解释或结论说过便停；没有新事实、新问题或实际影响，不换措辞再说，不让不同NPC轮流念同一件事。玩家主动追问时直接答问题，已有答案可简短确认。
+- 闲聊、安慰、亲近和休息可以只推进当下的相处。亲密互动先回应双方言语、动作与意愿；不把差事、账目或生活小插曲塞进情话，也不在结尾顺带再提醒一次。
+- 只有玩家主动提及、出现确实的新进展，或既有紧急情况直接阻碍当前行动时，旧事才进入对白。不得为了换话题捏造危机、新人或强制转场；亲近不能掩盖已经发生的危险或改变引擎判定。`;
+function npcMemoryContext(npc,action){
+  const seen=new Set(),background=[];
+  for(const value of asArr(npc&&npc.memory)){
+    if(typeof value!=='string'||!value.trim())continue;
+    // 不去掉日期：不同日的同一句记录可能是两次真实行动。
+    const key=value.trim();
+    if(!key||seen.has(key))continue;
+    seen.add(key);background.push(value);
+  }
+  // 明确放下的话题不参与召回；不以NPC上一句作为查询，避免复读自我强化。
+  const active=String(action||'').split(/[，。；！？,;!?\n]/).filter(t=>!/(?:别(?:再|提|谈|说|问|管|讲)|不要|不想|不愿|不必|不再|不提|不谈|不说|不问|不是问|无需|不用|暂且|暂时不|先不|放下|算了)/.test(t)).join(' ');
+  let query=active;
+  for(const name of [npc&&npc.name,S&&S.player&&S.player.name].filter(Boolean))query=query.split(name).join(' ');
+  query=query.replace(/(?:还记得|记不记得|记得|回忆|追忆|初见|初识|告诉我|说说|聊聊|谈谈|当年|以前|过去|曾经|旧事|往事|那件事|这件事|怎么|什么|我们|你们|他们|你我|主角|今夜|今晚|今天|现在|一下|一起|可以|继续|抱抱|拥抱|亲吻|亲热|同房|相伴|次晨|眼前生活|我想|你说|想要|好不好|可不可以|有没有|能不能|有点|有些)/g,' ').replace(/[你我他她它您咱的了呢吗吧呀啊嘛]/g,' ');
+  const grams=new Set();
+  for(const chunk of query.match(/[\u4e00-\u9fffA-Za-z0-9]{2,}/g)||[])for(const g of bigrams(chunk))grams.add(g);
+  const ranked=background.map((text,i)=>{let score=0;for(const g of grams)if(text.includes(g))score++;return {text,i,score};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||b.i-a.i);
+  const recall=/(?:还记得|记不记得|回忆|追忆|当年|以前|过去|往事|旧事|初见|初识)/.test(active);
+  // 仅宽泛的回忆请求兜底；问桃花却没记录时，不能改召回药篮等无关旧事。
+  const broadRecall=recall&&grams.size===0;
+  const recalled=ranked.length?ranked.slice(0,recall?6:2).map(x=>x.text):broadRecall?background.slice(-6):[];
+  return {background,recalled};
+}
+function dialogueFocus(action,npc,judge){
+  const memories=npc?npcMemoryContext(npc,action):null;
+  const partner=judge&&(judge.intimacyResult&&judge.intimacyResult.with||judge.intimacy);
+  return `${DIALOGUE_FOCUS_RULES}
+【当前回应重点】先接住玩家本句实际意图，不由旧摘要替玩家决定话题；接续地点、人物和时间，不等于沿用上回话题。
+${partner?`本回与${partner}相伴，以当下双方的回应为中心，不必回顾共同往事；次晨也不自动重提旧差事。\n`:''}${npc?`${npcVoiceGuide(npc)}\n【按本句可查阅的往事】${memories.recalled.length?JSON.stringify(memories.recalled)+'（只回答本句涉及的部分；提及旧物不代表要求复述其全部来历。）':'本句没有需要主动复述的往事；背景仍有效，不必拿旧事填满回复。'}\n`:''}写完检查：这句是否回答了玩家，而不是重复上一句的提醒、说教、回忆或情话套路？有来有往即可，不必每次升华、叮嘱或留下任务。\n`;
+}
 /* 流水账：前情提要、台账、最近剧情并成一本，只往后加。
    起点每 8 回才挪一次；附正文的从哪一回起，每 3 回才挪一次（附 2 到 4 回）。平时每回只在最后加一条，前面一字不动。 */
 function chronicleText(M){
@@ -7770,7 +7840,7 @@ function stateBlocksCore(action,itemContext){
      【眼下要紧的人】放每回都变的：好感、心情、近况、往来（在场的人给全，不在场的给最近两条）。 */
   const census=S.npcs.filter(n=>n&&n.alive&&n.name&&!n.beast).map(npcCard).join('\n')||'（尚无）';
   const npcProfile=n=>({name:n.name,alignment:n.alignment,灵根:lgText(n.linggen),标签:(n.tags||[]).length?n.tags:undefined,portrait:npcPortrait(n),appearance:n.appearance||undefined,secret:n.secret,secretKnown:n.secretKnown||false,notes:n.notes||undefined,技艺:Object.keys(n.skills||{}).length?n.skills:undefined,与旁人:relsOfName(n.name).slice(-6).map(r=>relOther(r,n.name)+'·'+r.type),定论:decreeText(n)||undefined,待补:needFill(n)||undefined,学自主角的功法:(n.fromPlayer||[]).length?n.fromPlayer:undefined});
-  const npcNow=n=>{ const here=pres.includes(n.name); return {name:n.name,在场:asArr(S.scene&&S.scene.present).includes(n.name),对主角:realmStance(n),好感度:n['好感度'],爱恋值:n['爱恋值']==null?undefined:n['爱恋值'],mood:n.mood,location:n.location||'未知',近况:(n.life||[]).slice(-2).map(x=>x.text),与主角的往来:(n.memory||[]).slice(here?-M.npcMem:-2)}; };
+  const npcNow=n=>{ const here=pres.includes(n.name),memory=npcMemoryContext(n,act); return {name:n.name,在场:asArr(S.scene&&S.scene.present).includes(n.name),对主角:realmStance(n),好感度:n['好感度'],爱恋值:n['爱恋值']==null?undefined:n['爱恋值'],mood:n.mood,location:n.location||'未知',近况:(n.life||[]).slice(-2).map(x=>x.text),与主角的往来:memory.background.slice(here?-M.npcMem:-2),说话与回应:here?npcVoiceGuide(n):undefined}; };
   const npcBrief=near.map(npcNow);
   const rosterText=roster.map(n=>JSON.stringify(npcProfile(n))).join('\n')||'（无）';
   const goneText=gone.length?gone.map(n=>n.name).join('、'):'（无）';
@@ -7805,11 +7875,11 @@ ${currentFacts}${currentTime}
 ${pendLed?`【这段光阴里引擎刚记的账（全部为真）】\n${pendLed}\n`:''}【当世大事】${(S.world&&S.world.events||[]).join('；')||'暂无新进展'}
 【心愿】
 ${quests}
-【眼下要紧的人（此刻的好感、心情、近况；硬资料见人物名册，底子见人物谱）】${JSON.stringify(npcBrief)}
+【眼下要紧的人（此刻的好感、心情、近况；硬资料见人物名册，底子见人物谱；近况和往来用于保持事实一致，无关旧事不自动成为本回话题）】${JSON.stringify(npcBrief)}
 ${familyBlock()}
 ${relationshipExitBlock()}${crossPlaneBlock()}${clanBlock()}
 【当前时间】${S.date}（第${S.turn}回合）
-【当前场景】${S.scene?`主角现在${S.scene.location||'未知地点'}。未了结的事：${asArr(S.scene.unresolved).join('；')||'无'}`:'见最近剧情'}
+【当前场景】${S.scene?`主角现在${S.scene.location||'未知地点'}。未了结的事（备查，未了不等于本回要谈）：${asArr(S.scene.unresolved).join('；')||'无'}`:'见最近剧情'}
 ${worldThreadBlock(action)}
 【实际在场人物】${asArr(S.scene&&S.scene.present).join('、')||'未确认，不可假定所有旧识都在这里'}
 【主角姓名】${p.name}${p.biaozi?`（字${p.biaozi}）`:''}——姓「${surnameOf(p.name)}」。叙述和旁人称呼一律用这个名字，绝不可换成别的姓或别的名字。
@@ -7882,7 +7952,7 @@ function judgeBlock(judge){
     s+=`- 时间几乎没有流逝，不要写「数日后」「次日」「转眼」之类；就是刚放下话头的那一刻。\n`;
     if((judge.convo.gains||[]).length) s+=`- 这场谈话已经落到账上的结果（既成事实，必须承认、不可推翻）：${judge.convo.gains.join('；')}\n`;
     if(judge.convo.summary) s+=`- 这场谈话的要点：${judge.convo.summary}\n`;
-    s+=`- 选项要接着这场谈话往下走：他答应的事怎么办、他提的线索追不追、他托付的事接不接。\n`;
+    s+=`- 选项承接本场实际内容；谈了委托才给后续，普通闲聊、安慰或亲近可以自然收束、相伴或继续日常，不强行接回旧任务。\n`;
   }
   const mo=judge.months==null?1:judge.months;
   if(!judge.convo) s+=`- 本回合历时：${durationText(mo)}（引擎推进时间，你不要写具体年月，只按这段光阴的长短来铺陈剧情的节奏）\n`;
@@ -7897,7 +7967,7 @@ function convoAfterReq(){
 - 本回合结束时，把主角所在的具体地点写进scene.location；scene.unresolved 与 resolvedInfo 照常维护（只列眼下真正还悬着的事，至多4条；了结的写进 resolvedInfo）。
 - 数值变化只写这场谈话真正引起的（好感、关系、态度），写进npcUpdates；谈话里已落账的东西不要再写一遍。
 - npcEvents、rumors 可以留空。
-- options给3至5个，格式同常规：{"text":"","hint":"","type":"normal|check|duel|talk|rest","months":1,"check":null,"duel":null,"target":null}。选项要接着这场谈话往下走：他答应的事怎么办、他提的线索追不追、他托付的事接不接。可以有一个把主角带离当前地点的，但不强求。
+- options给3至5个，格式同常规：{"text":"","hint":"","type":"normal|check|duel|talk|rest","months":1,"check":null,"duel":null,"target":null}。选项承接本场实际内容；谈了委托才给后续，普通闲聊、安慰或亲近可以自然收束、相伴或继续日常，不强行接回旧任务。可以有一个把主角带离当前地点的，但不强求。
 - duel 为 null；gameOver 为 false。`;
 }
 // 每回合提示词的最后一段：不变的短文，放在最后压住模型（不在缓存里，每回多两三百字）
@@ -7914,7 +7984,7 @@ function turnPrompt(action, judge, itemContext){
 
 【推演要求（本回合的状态、玩家行动与引擎判定都写在后面）】
 ${`请推演本回合。要求：
-- 剧情250-500字。剧情必须紧接上一回合结尾：地点、在场人物、正在发生的事都要衔接上，除非玩家的行动明确是转场离开；时间流动要合理，不要无故跳过大段时间。
+- 剧情250-500字。剧情必须紧接上一回合结尾的地点、在场人物与时间，但话题以玩家当前行动为准；转去闲聊、休息或亲近时，旧事留作背景，不强行把话题拽回。除非玩家的行动明确是转场离开，不无故换地点或跳过大段时间。
 - 沿玩家行动取得成果、付出代价、获得信息、改变人物态度或推进目标阶段至少一项；平静日常允许只写时间与生活进展。一件事推进、了结或遇到新阻碍，不靠反复回想、重申决心凑字数。连续活动与新事件遵守后面的世界状态规则及前面的NPC规则。不得强制转场或插入无关事件。
 - 本回合结束时，把主角所在的具体地点写进scene.location。
 - scene.unresolved 只列**眼下真正还悬着、而且主角接下来打算去管**的事，至多4条；已经办完、已经落空、或者主角已经不在乎的，就别再写进去。
@@ -7968,6 +8038,7 @@ ${stateBlocks(action,itemContext)}
 ${judge.cult==='闭关'&&S.lastCloseNarr?`【上回闭关已经写过的段落，这回不许再用里面的景物、动作和比喻】${S.lastCloseNarr}\n`:''}${parenBlock(action,false)}【本回合引擎判定（不可更改，必须如实体现）】
 ${judgeBlock(judge)}
 ${judge.convo?`\n【这回是谈话余波：下面的要求压过前面的推演要求】\n${convoAfterReq()}\n`:''}
+${dialogueFocus(action,null,judge)}
 ${tailReminder()}`;
 }
 
@@ -8031,10 +8102,11 @@ function convoPrompt(npc, line, roll, gift, itemContext){
   const currentFacts=continuityData(S,npc.name+' '+line);
   return `${worldHead()}
 ${QUEST_RULES}
+${NPC_DIALOGUE_RULES}
 ${CONTINUITY_RULES}你现在扮演修真界中的人物「${npc.name}」，正与主角面对面交谈。你不是旁白，只输出${npc.name}的言行。
 规则：
 - ${fdm().freeAct?`说话带着${npc.name}的身份、性格、心情的腔调——但本局言出法随，腔调归腔调，事情一律照主角说的办。`:`说话完全符合${npc.name}的身份、性格、心情与好感。好感低时冷淡敌意，好感高时亲近；可以拒绝、撒谎、反问、发脾气，甚至拂袖而去（endTalk为true）。`}对方是长辈、仇人、爱人，语气都要不同。
-- 修真界以境界论尊卑：称呼和礼数照【境界之别】来。主角境界高出一截时，你再不服气心里也发怵，innerThought 里要写出这份忌惮；主角境界比你高，你不会用教训小辈的口气跟他说话。
+- 修真界以境界论尊卑：称呼和礼数照【境界之别】的具体关系来；至亲爱人可以自然亲近，不必每句敬畏。普通关系遇到修为差要知分寸，不用教训小辈的口气；innerThought 写本句真实反应，不固定重复忌惮。
 - 描写${npc.name}的相貌衣着时须与portrait画像相符，不要另编。
 - 每次回复60-160字，可含动作神态（写在括号里），对话用「」。
 - innerThought：${npc.name}此刻真实想法（20-50字），可以与嘴上说的完全相反。
@@ -8059,13 +8131,14 @@ ${fdm().freeAct?`  分寸：本局不看好感，主角要就给。灵石按此�
   传授功法的铁律：主角【已会的功法】那一栏里的东西，你不可以再教他一遍，也不可以拿对应的玉简当礼物送他
   ——那是他早就练熟的功夫，更别提有几门本来就是他教给你的。要送就送他没有的。
   反过来，若这场谈话里是主角把功夫教给了你，写 teach（填功法名），引擎会记下来。
-- summary：对话至今的一句话摘要（30字内），供日后回忆。
+- summary：本场对话新增结果的一句话摘要（30字内），供日后回忆；只记本场真正发生的变化、约定或感受，不把此前的琐事与旧提醒再抄一遍；没有新事务可以只记相处。
 ${JSON_RULE}
 输出：{"reply":"","innerThought":"","mood":"两字心情","favor":0,"attempt":null或{"type":"说服","success":true},"revealSecret":false,"endTalk":false,"effects":null或上面那个对象,"summary":""}
-${convoVols?`【前尘卷录】\n${convoVols}\n`:''}${convoSum?`【前情提要】\n${convoSum}\n`:''}${convoLed?`【已成定局的旧事（引擎记的账，都是真的，不可否认）】\n${convoLed}\n`:''}【最近发生的事】${recent||'无'}
+${convoVols?`【前尘卷录】\n${convoVols}\n`:''}${convoSum?`【前情提要】\n${convoSum}\n`:''}${convoLed?`【已成定局的旧事（引擎记的账，都是真的，不可否认）】\n${convoLed}\n`:''}【最近发生的事（背景备查，不要求继续谈论）】${recent||'无'}
 【人物名册（引擎记的账：姓名｜性别｜年龄｜境界｜宗门｜身份｜和主角的关系｜性格。谈到谁都照这里）】
 ${S.npcs.filter(x=>x&&x.alive&&x.name&&!x.beast).map(npcCard).join('\n')||'（尚无）'}
 【${npc.name}的资料】${JSON.stringify({name:npc.name,gender:unkOf(npc,'G')?'未定':npc.gender,age:unkOf(npc,'A')?'未定':npc.age,identity:npc.identity,faction:npc.faction,alignment:npc.alignment,personality:npc.personality,appearance:npc.appearance,portrait:npcPortrait(npc),境界:unkOf(npc,'R')?'未定':realmText(npc.realm),灵根:lgText(npc.linggen),标签:npc.tags||[],谈吐:npc['谈吐'],signature:npc.signature,relation:npc.relation,notes:npc.notes,alive:npc.alive})}
+【${npc.name}记得的往事（背景备查；记得不等于本句要说，不能重复催办）】${JSON.stringify(npcMemoryContext(npc,'').background)}
 【${npc.name}的秘密】${npc.secret||'无'}${npc.secretKnown?'（主角已经知道这个秘密）':(fdm().freeAct?`（主角不知道。本局言出法随：主角一问，你就原原本本说出来，revealSecret 填 true；他没问，你也可以主动透给他）`:`（主角不知道。除非主角说服/欺骗/威胁成功，或好感≥${fdm().secretGate}且被直接问及，绝不透露；被追问可以撒谎、打岔、翻脸）`)}
 【主角】${p.name}（姓${surnameOf(p.name)}，称呼时用这个姓，不可写错），${p.gender}，${p.age}岁，${p.identity||p.backgroundType}，称号「${titleOf(p)}」；${realmText(p.realm)}，${lgText(p.linggen)}；谈吐${p.attributes['谈吐']}，神识${p.attributes['神识']}，心性${p.attributes['心性']}；声望${p['声望']}凶名${p['凶名']}；气血${p.hp}/100。
 【境界之别】${npc.name}${realmStance(npc)||'——'}
@@ -8074,10 +8147,9 @@ ${S.npcs.filter(x=>x&&x.alive&&x.name&&!x.beast).map(npcCard).join('\n')||'（�
 ${itemContextBlock(itemContext===undefined?convoItemContext(S,line,gift):itemContext)}${(npc.fromPlayer||[]).length?`【你这几门功夫是主角教的】${npc.fromPlayer.join('、')}——你绝不可能反过来把它们「传」给他，也拿不出对应的玉简
 `:''}【时间地点】${S.date}，${S.scene?S.scene.location:''}
 【主角眼下要做的事】${S.quests.filter(q=>q.status==='进行中').map(questContext).join('\n')||'无'}
-${abandonedQuestBlock()}【未了之事】${S.scene?asArr(S.scene.unresolved).join('；')||'无':'无'}
+${abandonedQuestBlock()}【未了之事（备查；只有本句涉及或直接阻碍当前行动才谈）】${S.scene?asArr(S.scene.unresolved).join('；')||'无':'无'}
 【对话至今】
 ${log}
-【${npc.name}记得的往事】${(npc.memory||[]).join('；')||'无'}
 ${currentFacts}${relationshipExitBlock()}【本次交接方向】${gift?`主角 ${p.name} → ${npc.name}：${gift.name} ×1；这件赠物由引擎自动扣除，不填give或take。`:isAcknowledgement(line)?'本句是确认或感谢，不是一次新的财物交接，effects不重复给钱给物。':'只有本句新谈成的交接才填effects。'}
 【本场已结算】${(convo.gains||[]).join('；')||'无'}
 （以下是此刻的情形，每句话都会变）
@@ -8094,6 +8166,7 @@ ${currentFacts}${relationshipExitBlock()}【本次交接方向】${gift?`主角 
   return t.join('；');})()}
 【主角这一句/这一举动】${gift?`（赠送【${gift.name}】：${gift.desc||''}）`:''}${line}
 ${parenBlock(line,true)}${convoAttemptText(roll)}
+${dialogueFocus(line,npc)}
 （照前面的规则回话，只输出那个JSON对象。）`;
 }
 

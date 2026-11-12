@@ -17,7 +17,7 @@ function unpack(text){
   if(!Array.isArray(data.rows)||!Array.isArray(data.columns))return [data];
   return data.rows.map(row=>Object.assign(Object.fromEntries(data.columns.slice(0,-1).map((k,i)=>[k,row[i]])),row[row.length-1]));
 }
-function profile(text){return text.match(/【人物谱[^】]*】\n([\s\S]*?)\n【流水账/)[1];}
+function profile(text){return text.match(/【人物谱[^】]*】\n([\s\S]*?)(?=\n【)/)[1];}
 function familyRoundTrip(block){
   if(!block.includes('（表格每行依子女列读取'))return block;
   const start=block.indexOf('（表格每行依子女列读取'),a=block.indexOf('{',start),end=block.lastIndexOf('}')+1,d=JSON.parse(block.slice(a,end));
